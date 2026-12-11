@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><link rel="manifest" href="/manifest.json"><title>Notes</title>
+<style>
+*{box-sizing:border-box;font:16px system-ui}html,body{margin:0;height:100%;background:#000;color:#eee;color-scheme:dark}
+body{padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom)}
+button,input,select{background:#000;color:#eee;border:1px solid #333;border-radius:10px;padding:8px}
+[hidden]{display:none!important}
+#lock{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:20vh auto}
+#app{display:flex;flex-direction:column;height:100%}
+header,footer{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0}
+#status{flex:1;color:#999}#text{flex:1;min-width:0}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.m{max-width:80%;padding:8px 12px;border-radius:16px;border:1px solid #333;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;border:0;color:#fff}.blue{background:#0a66e0}.green{background:#12803c}.purple{background:#7134c9}
+.m img,.m video,.m audio{max-width:100%;display:block}.q{opacity:.7;border-left:2px solid;padding-left:6px}
+.m small{display:block;opacity:.7;font-size:12px}.m small button{border:0;background:none;padding:0 6px;font-size:12px}
+#log.hist .m:not(.call){display:none}
+#call{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:2}
+#remote{flex:1;min-height:0;width:100%}#local{position:absolute;right:8px;top:48px;width:30%}
+#call div{display:flex;gap:12px;justify-content:center;padding:16px}
+</style>
+<div id="lock"><b>Locked</b>
+<input id="code" type="password" placeholder="Shared secret (16+ characters)" autocomplete="off">
+<input id="pin" type="password" inputmode="numeric" placeholder="PIN (6+ digits)" autocomplete="off">
+<button id="go">Unlock</button><span id="err"></span></div>
+<div id="app" hidden>
+<header><span id="status">Connecting</span><button id="vc">📞</button><button id="vid">🎥</button><button id="hist">Calls</button><button id="lk">🔒</button><button id="wipe">🚨</button></header>
+<header><select id="color"><option>blue</option><option>green</option><option>purple</option></select>
+<select id="ttl"><option value="0">Keep</option><option value="60">1 min</option><option value="3600">1 hour</option><option value="86400">1 day</option></select>
+<button id="bell">Enable notifications</button></header>
+<div id="log"></div><div id="reply" class="q" hidden></div>
+<footer><label>📎<input id="file" type="file" accept="image/*,video/*" hidden></label><button id="mic">🎤</button><input id="text" placeholder="Message" autocomplete="off"><button id="send">Send</button></footer>
+</div>
+<div id="call" hidden><video id="remote" autoplay playsinline></video><video id="local" autoplay playsinline muted></video>
+<div><button id="mute">Mute</button><button id="cam">Camera off</button><button id="end">End call</button></div></div>
+<script src="/app.js"></script>
