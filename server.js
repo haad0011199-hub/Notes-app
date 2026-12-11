@@ -11,7 +11,7 @@ const types={'/':['index.html','text/html'],'/app.js':['app.js','text/javascript
 const srv=http.createServer((q,r)=>{const f=types[q.url.split('?')[0]];if(!f){r.writeHead(404);return r.end()}
  r.writeHead(200,{'Content-Type':f[1],'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Strict-Transport-Security':'max-age=31536000',
  'Content-Security-Policy':"default-src 'self'; style-src 'unsafe-inline'; img-src blob:; media-src blob:; frame-ancestors 'none'"});
- fs.createReadStream(__dirname+'/public/'+f[0]).pipe(r)});
+ fs.createReadStream(__dirname+'/'+f[0]).pipe(r)});
 const send=(d,o)=>{const s=socks.get(d);if(s&&s.readyState===1)s.send(JSON.stringify(o))};
 const all=o=>socks.forEach((_,d)=>send(d,o));
 const presence=()=>all({t:'presence',online:[...socks.keys()],seen});
@@ -43,4 +43,4 @@ new WebSocketServer({server:srv,maxPayload:16e6}).on('connection',ws=>{let me;
  ws.on('close',()=>{if(me&&socks.get(me)===ws){socks.delete(me);seen[me]=Date.now();presence()}});
 });
 setInterval(()=>{const n=Date.now();msgs.filter(x=>x.exp&&x.exp<n).forEach(x=>all({t:'del',id:x.id}));msgs=msgs.filter(x=>!x.exp||x.exp>=n)},1000);
-srv.listen(process.env.PORT||3000,'127.0.0.1');
+srv.listen(process.env.PORT||3000,'0.0.0.0');
